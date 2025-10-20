@@ -1,0 +1,625 @@
+# 实验一 数据库和表的管理
+-- 创建数据库studentsdb
+CREATE DATABASE studentsdb
+    DEFAULT CHARACTER SET = 'utf8mb4';
+
+-- 选择使用studentsdb数据库
+USE studentsdb;
+
+-- 创建表student_info, curriculum, grade三个表
+CREATE TABLE student_info (
+    学号 CHAR(4) NOT NULL PRIMARY KEY,
+    姓名 CHAR(8) NOT NULL,
+    性别 CHAR(2),
+    出生日期 DATE,
+    家庭住址 VARCHAR(50)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE curriculum (
+    课程编号 CHAR(4) NOT NULL PRIMARY KEY,
+    课程名称 VARCHAR(50),
+    学分 INT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE grade (
+    学号 CHAR(4) NOT NULL,
+    课程编号 CHAR(4) NOT NULL,
+    成绩 INT,
+    PRIMARY KEY (学号, 课程编号),
+    FOREIGN KEY (学号) REFERENCES student_info(学号),
+    FOREIGN KEY (课程编号) REFERENCES curriculum(课程编号)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 向表中插入数据
+INSERT INTO student_info (学号, 姓名, 性别, 出生日期, 家庭住址) VALUES
+('0001', '张青平', '男', '2000-10-01', '衡阳市东风路77号'),
+('0002', '李美丽', '女', '2001-05-12', '长沙市芙蓉区芙蓉中路88号'),
+('0003', '王强', '男', '1999-08-23', '株洲市天元区建设南路99号'),
+('0004', '赵婷婷', '女', '2000-12-30', '湘潭市雨湖区韶山路66号'),
+('0005', '钱多多', '男', '2001-03-15', '岳阳市岳阳楼区洞庭大道55号'),
+('0006', '孙晓红', '女', '1999-11-20', '常德市武陵区人民路44号'),
+('0007', '周杰伦', '男', '2000-07-07', '益阳市赫山区安福路33号'),
+('0008', '吴彦祖', '男', '2001-09-09', '郴州市北湖区建设东路22号'),
+('0009', '郑爽', '女', '1999-04-04', '怀化市鹤城区新华路11号'),
+('0010', '冯绍峰', '男', '2000-06-06', '娄底市娄星区人民中路10号');
+
+INSERT INTO curriculum (课程编号, 课程名称, 学分) VALUES
+('0001', '计算机应用基础', 2),
+('0002', '高等数学', 4),
+('0003', '大学英语', 3),
+('0004', '数据结构与算法', 3),
+('0005', '操作系统', 3),
+('0006', '数据库原理', 3),
+('0007', '计算机网络', 3),
+('0008', '软件工程', 2),
+('0009', '离散数学', 4),
+('0010', '线性代数', 4);
+
+INSERT INTO grade (学号, 课程编号, 成绩) VALUES
+('0001','0001',78),('0001','0002',85),('0001','0003',92),('0001','0004',73),('0001','0005',88),
+('0001','0006',95),('0001','0007',67),('0001','0008',74),('0001','0009',81),('0001','0010',90),
+('0002','0001',82),('0002','0002',77),('0002','0003',89),('0002','0004',91),('0002','0005',75),
+('0002','0006',84),('0002','0007',93),('0002','0008',70),('0002','0009',87),('0002','0010',79),
+('0003','0001',65),('0003','0002',88),('0003','0003',76),('0003','0004',83),('0003','0005',90),
+('0003','0006',72),('0003','0007',86),('0003','0008',94),('0003','0009',69),('0003','0010',80),
+('0004','0001',91),('0004','0002',74),('0004','0003',96),('0004','0004',82),('0004','0005',68),
+('0004','0006',87),('0004','0007',79),('0004','0008',85),('0004','0009',92),('0004','0010',77),
+('0005','0001',73),('0005','0002',90),('0005','0003',81),('0005','0004',75),('0005','0005',89),
+('0005','0006',94),('0005','0007',70),('0005','0008',88),('0005','0009',66),('0005','0010',83),
+('0006','0001',86),('0006','0002',67),('0006','0003',93),('0006','0004',78),('0006','0005',84),
+('0006','0006',71),('0006','0007',95),('0006','0008',76),('0006','0009',89),('0006','0010',72),
+('0007','0001',80),('0007','0002',92),('0007','0003',69),('0007','0004',87),('0007','0005',74),
+('0007','0006',98),('0007','0007',81),('0007','0008',65),('0007','0009',85),('0007','0010',91),
+('0008','0001',77),('0008','0002',84),('0008','0003',90),('0008','0004',68),('0008','0005',93),
+('0008','0006',75),('0008','0007',82),('0008','0008',89),('0008','0009',73),('0008','0010',96),
+('0009','0001',94),('0009','0002',71),('0009','0003',88),('0009','0004',85),('0009','0005',79),
+('0009','0006',90),('0009','0007',66),('0009','0008',83),('0009','0009',97),('0009','0010',74),
+('0010','0001',89),('0010','0002',76),('0010','0003',95),('0010','0004',72),('0010','0005',87),
+('0010','0006',81),('0010','0007',93),('0010','0008',68),('0010','0009',84),('0010','0010',99);
+
+-- 用ALTER TABLE修改表curriculum的课程名称使之为空
+ALTER TABLE curriculum
+MODIFY COLUMN 课程名称 VARCHAR(50) NULL;
+
+-- 用ALTER TABLE修改表grade的成绩数据类型为decimal(5,2)
+ALTER TABLE grade
+MODIFY COLUMN 成绩 DECIMAL(5,2);
+
+-- 用ALTER TABLE为表student_info添加一个新字段备注VARCHAR(50)
+ALTER TABLE student_info
+ADD COLUMN 备注 VARCHAR(50);
+
+-- 创建数据库studb，建表stu使之同student_info一样数据和结构
+CREATE DATABASE studb
+    DEFAULT CHARACTER SET = 'utf8mb4';
+
+USE studb;
+CREATE TABLE stu LIKE studentsdb.student_info;
+
+-- 删除stu表中学号为0006的记录
+DELETE FROM stu
+WHERE 学号 = '0006';
+
+-- 更新stu表中学号为0005的记录，将地址字段改为'天津市'
+UPDATE stu
+SET 家庭住址 = '天津市'
+WHERE 学号 = '0005';
+
+-- 删除stu表中备注列
+ALTER TABLE stu
+DROP COLUMN 备注;
+
+-- 删除studb数据库中stu表
+DROP TABLE stu;
+
+-- 删除studb数据库
+DROP DATABASE studb;
+
+
+# 实验二 数据查询
+-- 进行基本查询
+USE studentsdb;
+
+SELECT 学号, 姓名, 出生日期 FROM student_info;
+
+SELECT 姓名, 家庭住址 FROM student_info 
+WHERE 学号 = '0002';
+
+SELECT 姓名, 家庭住址 FROM student_info 
+WHERE 出生日期 > '2000-01-01' AND 性别 = '女';
+
+-- 进行条件查询
+SELECT 学号, 课程编号, 成绩 FROM grade 
+WHERE 成绩 > 70 AND 成绩 < 80;
+
+SELECT AVG(成绩) AS 平均成绩 FROM grade 
+WHERE 课程编号 = '0002';
+
+SELECT COUNT(*) AS 选课人数, COUNT(成绩) AS 有成绩人数 
+FROM grade 
+WHERE 课程编号 = '0003';
+
+SELECT 姓名, 出生日期 FROM student_info 
+ORDER BY 出生日期 DESC;
+
+SELECT 学号, 姓名 FROM student_info 
+WHERE 姓名 LIKE '张%';
+
+-- 进行排序查询
+SELECT 学号, 姓名, 性别, 出生日期, 家庭住址 
+FROM student_info 
+ORDER BY 性别 ASC, 学号 DESC;
+
+-- 进行分组查询
+SELECT 学号, AVG(成绩) AS 平均成绩 
+FROM grade 
+GROUP BY 学号;
+
+-- 进行合并查询
+SELECT 学号, 姓名 FROM student_info WHERE 姓名 LIKE '李%'
+UNION
+SELECT 学号, 姓名 FROM student_info WHERE 姓名 LIKE '张%';
+
+-- 进行嵌套查询
+SELECT 姓名, 出生日期 FROM student_info 
+WHERE 性别 = (SELECT 性别 FROM student_info WHERE 姓名 = '周杰伦');
+
+SELECT 学号, 姓名, 性别 FROM student_info 
+WHERE 学号 IN (SELECT 学号 FROM grade WHERE 课程编号 IN ('0002', '0005'));
+
+SELECT 课程编号, 成绩 FROM grade 
+WHERE 学号 = '0001' 
+  AND 成绩 > ANY (SELECT 成绩 FROM grade WHERE 学号 = '0002');
+
+SELECT 课程编号, 成绩 FROM grade 
+WHERE 学号 = '0001' 
+  AND 成绩 > ALL (SELECT 成绩 FROM grade WHERE 学号 = '0002');
+
+-- 进行连接查询
+SELECT s.学号, s.姓名, g.成绩 
+FROM student_info s, grade g 
+WHERE s.学号 = g.学号 AND g.成绩 BETWEEN 80 AND 90;
+
+SELECT s.学号, s.姓名, g.成绩 
+FROM student_info s
+INNER JOIN grade g ON s.学号 = g.学号
+INNER JOIN curriculum c ON g.课程编号 = c.课程编号
+WHERE c.课程名称 = '数据库原理';
+
+SELECT s.学号, s.姓名, MAX(g.成绩) AS 最高成绩 
+FROM student_info s
+LEFT JOIN grade g ON s.学号 = g.学号
+GROUP BY s.学号, s.姓名;
+
+SELECT s.学号, s.姓名, SUM(g.成绩) AS 总成绩 
+FROM student_info s 
+LEFT JOIN grade g ON s.学号 = g.学号 
+GROUP BY s.学号, s.姓名;
+
+INSERT INTO grade (学号, 课程编号, 成绩) VALUES ('0004', '0006', 76);
+
+SELECT c.课程编号, c.课程名称, COUNT(g.学号) AS 选修人数 
+FROM grade g
+RIGHT JOIN curriculum c ON g.课程编号 = c.课程编号 
+GROUP BY c.课程编号, c.课程名称;
+
+
+# 实验三 视图和索引
+-- 删除各表主键索引
+ALTER TABLE student_info DROP PRIMARY KEY;
+ALTER TABLE grade DROP PRIMARY KEY;
+ALTER TABLE curriculum DROP PRIMARY KEY;
+
+-- 为curriculum表课程编号创建唯一索引cno_idx
+CREATE UNIQUE INDEX cno_idx ON curriculum(课程编号);
+
+-- 为grade表成绩创建普通索引grade_idx
+CREATE INDEX grade_idx ON grade(成绩);
+
+-- 为grade表学号和课程编号创建复合唯一索引grade_sid_cid_idx
+CREATE UNIQUE INDEX grade_sid_cid_idx ON grade(学号, 课程编号);
+
+-- 查看grade表索引信息
+SHOW INDEX FROM grade;
+
+-- 删除索引grade_idx
+DROP INDEX grade_idx ON grade;
+SHOW INDEX FROM grade;
+
+-- 创建视图v_stu_c并查询学号0003的学生情况
+CREATE VIEW v_stu_c AS 
+SELECT s.学号, s.姓名, g.课程编号 
+FROM student_info s 
+JOIN grade g ON s.学号 = g.学号;
+
+SELECT * FROM v_stu_c WHERE 学号 = '0003';
+
+-- 创建视图v_stu_g并查询学号0001的学生情况
+CREATE VIEW v_stu_g AS 
+SELECT s.学号, s.姓名, c.课程名称, g.成绩 
+FROM student_info s 
+JOIN grade g ON s.学号 = g.学号 
+JOIN curriculum c ON g.课程编号 = c.课程编号;
+
+SELECT * FROM v_stu_g WHERE 学号 = '0001';
+
+-- 修改视图v_stu_g显示学号、姓名、性别
+ALTER VIEW v_stu_g AS 
+SELECT s.学号, s.姓名, s.性别 
+FROM student_info s;
+
+-- 利用视图v_stu_g为student_info表添加数据
+INSERT INTO v_stu_g (学号, 姓名, 性别) VALUES ('0010', '陈婷婷', '女');
+
+-- 利用视图v_stu_g删除学号0010的记录
+DELETE FROM v_stu_g WHERE 学号 = '0010';
+
+-- 利用视图v_stu_g修改张青平的高等数学分数为87
+UPDATE v_stu_g SET 成绩 = 87 
+WHERE 姓名 = '张青平' AND 课程名称 = '高等数学';
+
+-- 删除视图v_stu_c和v_stu_g
+DROP VIEW v_stu_c;
+DROP VIEW v_stu_g;
+
+
+# 实验四 数据完整性
+-- 创建students数据库和stu表
+CREATE DATABASE students;
+USE students;
+
+CREATE TABLE stu (
+    学号 CHAR(4) NOT NULL PRIMARY KEY,
+    姓名 CHAR(8),
+    性别 CHAR(2),
+    出生日期 DATE
+);
+
+-- 创建sc表
+CREATE TABLE sc (
+    学号 CHAR(4) NOT NULL,
+    课号 CHAR(4) NOT NULL,
+    成绩 DECIMAL(5,2),
+    CONSTRAINT fk_sno FOREIGN KEY (学号) REFERENCES stu(学号),
+    CONSTRAINT ck_score CHECK (成绩 BETWEEN 0 AND 100),
+    PRIMARY KEY (学号, 课号)
+);
+
+-- 创建course表
+CREATE TABLE course (
+    课号 CHAR(4) NOT NULL,
+    课名 CHAR(20),
+    学分 INT,
+    CONSTRAINT uq_cname UNIQUE (课名)
+);
+
+-- 在course表课号列建立主键约束
+ALTER TABLE course ADD PRIMARY KEY (课号);
+
+-- 在sc表课号列建立外键约束fk_cno并级联更新
+ALTER TABLE sc ADD CONSTRAINT fk_cno 
+FOREIGN KEY (课号) REFERENCES course(课号) ON UPDATE CASCADE;
+
+-- 在stu表姓名列建立唯一约束uq_sname
+ALTER TABLE stu ADD CONSTRAINT uq_sname UNIQUE (姓名);
+
+-- 在course表学分列建立检查约束ck_xf
+ALTER TABLE course ADD CONSTRAINT ck_xf CHECK (学分 > 0);
+
+-- 删除sc表的外键约束fk_cno、fk_sno
+ALTER TABLE sc DROP CONSTRAINT fk_cno;
+ALTER TABLE sc DROP CONSTRAINT fk_sno;
+
+-- 删除stu表的主键约束
+ALTER TABLE stu DROP PRIMARY KEY;
+
+-- 删除course表的唯一约束uq_cname
+ALTER TABLE course DROP CONSTRAINT uq_cname;
+
+-- 创建test表和触发器test_trig
+CREATE TABLE test (date_time VARCHAR(50));
+
+DELIMITER //
+CREATE TRIGGER test_trig AFTER INSERT ON stu 
+FOR EACH ROW 
+BEGIN 
+    INSERT INTO test (date_time) VALUES (SYSDATE()); 
+END //
+DELIMITER ;
+
+INSERT INTO stu (学号, 姓名, 性别, 出生日期) VALUES ('0001', '张三', '男', '2000-01-01');
+SELECT * FROM test;
+
+-- 创建触发器del_trig
+DELIMITER //
+CREATE TRIGGER del_trig AFTER DELETE ON course 
+FOR EACH ROW 
+BEGIN 
+    DELETE FROM sc WHERE 课号 = OLD.课号; 
+END //
+DELIMITER ;
+
+INSERT INTO course (课号, 课名, 学分) VALUES ('0001', '高等数学', '3');
+INSERT INTO sc (学号, 课号, 成绩) VALUES ('0001', '0001', 85);
+DELETE FROM course WHERE 课号 = '0001';
+SELECT * FROM sc;
+
+
+# 实验五 存储过程和存储函数
+-- 创建并调用存储过程stu_info
+SET GLOBAL log_bin_trust_function_creators = 1;
+
+DELIMITER @@
+CREATE PROCEDURE stu_info(IN name CHAR(8)) 
+BEGIN 
+    SELECT s.学号, 姓名, 课程编号, 成绩 
+    FROM student_info s, grade g 
+    WHERE s.学号 = g.学号 AND 姓名 = name; 
+END @@
+DELIMITER ;
+
+CALL stu_info('张青平');
+
+-- 创建存储过程stu_grade
+DELIMITER @@
+CREATE PROCEDURE stu_grade() 
+BEGIN 
+    SELECT s.姓名, c.课程名称, g.成绩 
+    FROM student_info s 
+    JOIN grade g ON s.学号 = g.学号 
+    JOIN curriculum c ON g.课程编号 = c.课程编号 
+    WHERE s.学号 = '0001'; 
+END @@
+DELIMITER ;
+
+CALL stu_grade();
+
+-- 创建存储过程stu_name
+DELIMITER @@
+CREATE PROCEDURE stu_name(IN stu_name CHAR(8)) 
+BEGIN 
+    SELECT MAX(成绩) AS 最高分, 
+           MIN(成绩) AS 最低分, 
+           AVG(成绩) AS 平均分 
+    FROM student_info s 
+    JOIN grade g ON s.学号 = g.学号 
+    WHERE s.姓名 = stu_name; 
+END @@
+DELIMITER ;
+
+CALL stu_name('张青平');
+DROP PROCEDURE stu_name;
+
+-- 创建存储过程stu_g_r
+DELIMITER @@
+CREATE PROCEDURE stu_g_r(IN sid CHAR(4), OUT course_count INT) 
+BEGIN 
+    SELECT COUNT(课程编号) INTO course_count 
+    FROM grade 
+    WHERE 学号 = sid; 
+END @@
+DELIMITER ;
+
+CALL stu_g_r('0002', @count);
+SELECT @count;
+
+-- 创建存储函数num_func
+DELIMITER @@
+CREATE FUNCTION num_func(course_name CHAR(20)) RETURNS INT DETERMINISTIC 
+BEGIN 
+    DECLARE cnt INT; 
+    SELECT COUNT(学号) INTO cnt 
+    FROM grade g 
+    JOIN curriculum c ON g.课程编号 = c.课程编号 
+    WHERE c.课程名称 = course_name; 
+    RETURN cnt; 
+END @@
+DELIMITER ;
+
+SELECT num_func('C语言程序设计');
+
+-- 创建存储函数avg_func
+DELIMITER @@
+CREATE FUNCTION avg_func(course_name CHAR(20)) RETURNS DECIMAL(5,2) DETERMINISTIC 
+BEGIN 
+    DECLARE avg_score DECIMAL(5,2); 
+    DECLARE cur CURSOR FOR 
+        SELECT 成绩 FROM grade g 
+        JOIN curriculum c ON g.课程编号 = c.课程编号 
+        WHERE c.课程名称 = course_name; 
+    DECLARE total DECIMAL(10,2) DEFAULT 0; 
+    DECLARE cnt INT DEFAULT 0; 
+    DECLARE score DECIMAL(5,2); 
+    
+    OPEN cur; 
+    FETCH cur INTO score; 
+    WHILE @@FETCH_STATUS = 0 DO 
+        total = total + score; 
+        cnt = cnt + 1; 
+        FETCH cur INTO score; 
+    END WHILE; 
+    CLOSE cur; 
+    
+    IF cnt > 0 THEN 
+        SET avg_score = total / cnt; 
+    ELSE 
+        SET avg_score = 0; 
+    END IF; 
+    RETURN avg_score; 
+END @@
+DELIMITER ;
+
+SELECT avg_func('C语言程序设计');
+DROP FUNCTION avg_func;
+
+
+# 实验六 数据库的安全管理
+-- 创建用户账号st_01
+CREATE USER 'st_01'@'localhost' IDENTIFIED BY '123456';
+
+-- 查看所有用户账号
+SELECT User, Host FROM mysql.user;
+
+-- 修改用户密码
+ALTER USER 'st_01'@'localhost' IDENTIFIED BY '111111';
+
+-- 授予查询表权限
+GRANT SELECT ON studentsdb.student_info TO 'st_01'@'localhost';
+GRANT UPDATE(家庭住址) ON studentsdb.student_info TO 'st_01'@'localhost';
+GRANT ALTER ON studentsdb.student_info TO 'st_01'@'localhost';
+
+-- 创建存储过程cn_proc
+DELIMITER @@
+CREATE PROCEDURE cn_proc() 
+BEGIN 
+    SELECT COUNT(学号) FROM studentsdb.student_info; 
+END @@
+DELIMITER ;
+
+GRANT EXECUTE ON PROCEDURE studentsdb.cn_proc TO 'st_01'@'localhost';
+CALL studentsdb.cn_proc();
+
+-- 授予数据库操作权限
+GRANT CREATE, DROP, SELECT, INSERT ON studentsdb.* TO 'st_01'@'localhost';
+CREATE TABLE studentsdb.st_copy LIKE studentsdb.student_info;
+DROP TABLE studentsdb.st_copy;
+
+-- 撤销数据库操作权限
+REVOKE CREATE, DROP, SELECT, INSERT ON studentsdb.* FROM 'st_01'@'localhost';
+
+-- 撤销所有权限
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'st_01'@'localhost';
+
+-- 创建角色student
+CREATE ROLE 'student'@'localhost';
+GRANT SELECT ON studentsdb.student_info TO 'student'@'localhost';
+
+CREATE USER 'st_02'@'localhost' IDENTIFIED BY '123';
+GRANT 'student'@'localhost' TO 'st_02'@'localhost';
+SELECT * FROM studentsdb.student_info;
+
+REVOKE 'student'@'localhost' FROM 'st_02'@'localhost';
+DROP ROLE 'student'@'localhost';
+
+-- 删除用户
+DROP USER 'st_01'@'localhost', 'st_02'@'localhost';
+
+
+# 实验七 数据库的备份与恢复
+-- 备份所有表（命令行执行，非SQL语句）
+-- mysqldump -u 用户名 -p studentsdb > D:/all_tables.sql
+
+-- 恢复到student1（命令行执行，非SQL语句）
+-- mysql -u 用户名 -p student1 < D:/all_tables.sql
+
+-- 备份指定表（命令行执行，非SQL语句）
+-- mysqldump -u 用户名 -p studentsdb student_info curriculum > D:/s_c.sql
+
+-- 恢复到student2（命令行执行，非SQL语句）
+-- mysql -u 用户名 -p student2 < D:/s_c.sql
+
+-- 导出grade表到文本文件（命令行执行，非SQL语句）
+-- mysqldump -u 用户名 -p --no-create-info --tab=D:/ studentsdb grade
+
+-- 导入数据（命令行执行，非SQL语句）
+-- mysqlimport -u 用户名 -p student1 D:/grade.txt
+
+-- 备份curriculum表到文本文件
+SELECT * INTO OUTFILE 'D:/c.txt' 
+FIELDS TERMINATED BY '|' OPTIONALLY ENCLOSED BY '"' 
+FROM studentsdb.curriculum;
+
+-- 导入数据
+LOAD DATA INFILE 'D:/c.txt' INTO TABLE student1.curriculum 
+FIELDS TERMINATED BY '|' OPTIONALLY ENCLOSED BY '"';
+
+-- 完全备份所有数据库（命令行执行，非SQL语句）
+-- mysqldump -u 用户名 -p --all-databases > D:/all_db.sql
+
+DELETE FROM studentsdb.student_info;
+-- mysqladmin -u 用户名 -p flush-logs
+-- mysql -u 用户名 -p < D:/all_db.sql
+-- mysqlbinlog D:/mysql-bin.00000X | mysql -u 用户名 -p
+
+
+# 实验八 设计
+CREATE TABLE Book(
+    BookID VARCHAR(20) PRIMARY KEY,
+    Title VARCHAR(50) NOT NULL,
+    Author VARCHAR(50),
+    Publisher VARCHAR(50),
+    Pyear CHAR(4),
+    Language CHAR(1) DEFAULT 'c',
+    State CHAR(1) DEFAULT '0'
+);
+
+CREATE TABLE Student(
+    ID CHAR(6) PRIMARY KEY,
+    Name VARCHAR(20) NOT NULL,
+    Dept VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Assistant(
+    ID CHAR(6) PRIMARY KEY,
+    Name VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE BBook(
+    BID VARCHAR(20) NOT NULL,
+    StdID CHAR(6) NOT NULL,
+    BDate DATE NOT NULL,
+    CONSTRAINT FK_BBOOK_BID FOREIGN KEY(BID) REFERENCES Book(BookID),
+    CONSTRAINT FK_BBOOK_StdID FOREIGN KEY(StdID) REFERENCES Student(ID)
+);
+
+CREATE TABLE RBook(
+    BookID VARCHAR(20) NOT NULL,
+    StdID CHAR(6) NOT NULL,
+    RDate DATE NOT NULL,
+    CONSTRAINT FK_RBook_BookID FOREIGN KEY(BookID) REFERENCES Book(BookID),
+    CONSTRAINT FK_RBook_StdID FOREIGN KEY(StdID) REFERENCES Student(ID)
+);
+
+CREATE TABLE Lend(
+    StdID CHAR(6) NOT NULL,
+    AstID CHAR(6) NOT NULL,
+    BookID VARCHAR(20) NOT NULL,
+    LDate DATE NOT NULL,
+    CONSTRAINT FK_LEND_StdID FOREIGN KEY(StdID) REFERENCES Student(ID),
+    CONSTRAINT FK_LEND_AstID FOREIGN KEY(AstID) REFERENCES Assistant(ID),
+    CONSTRAINT FK_LEND_BookID FOREIGN KEY(BookID) REFERENCES Book(BookID)
+);
+
+CREATE TABLE Return(
+    StdID CHAR(6) NOT NULL,
+    AstID CHAR(6) NOT NULL,
+    BookID VARCHAR(20) NOT NULL,
+    RDate DATE NOT NULL,
+    CONSTRAINT FK_RETURN_StdID FOREIGN KEY(StdID) REFERENCES Student(ID),
+    CONSTRAINT FK_RETURN_AstID FOREIGN KEY(AstID) REFERENCES Assistant(ID),
+    CONSTRAINT FK_RETURN_BookID FOREIGN KEY(BookID) REFERENCES Book(BookID)
+);
+
+-- 学生信息操作
+INSERT INTO Student(ID, Name, Dept) VALUES(#StdID, #Name, #Dept);
+DELETE FROM Student WHERE ID = #id;
+UPDATE Student SET Name = #Name, Dept = #Dept WHERE ID = #id;
+
+-- 图书信息操作
+INSERT INTO Book VALUES(#BookID, #Title, #Author, #Publisher, #Pyear, #Language);
+DELETE FROM Book WHERE BookID = #BookID;
+UPDATE Book SET Title = #Title, Author = #Author, Publisher = #Publisher, 
+                Pyear = #Pyear, Language = #Language 
+WHERE BookID = #BookID;
+
+-- 借书事务
+START TRANSACTION;
+INSERT INTO Lend(StdID, AstID, BookID, LDate) VALUES(#StdID, #AstID, #BookID, #LDate);
+UPDATE Book SET state = '2' WHERE BookID = #BookID;
+COMMIT;
+
+-- 还书事务
+START TRANSACTION;
+INSERT INTO Return(StdID, AstID, BookID, RDate) VALUES(#StdID, #AstID, #BookID, #RDate);
+UPDATE Book SET state = '0' WHERE BookID = #BookID;
+COMMIT;
